@@ -65,7 +65,7 @@ Results are shown with up to 12 significant digits, thousands separators, and sc
 ## Project structure
 
 ```
-Calculator V2/
+Calculator/
 ├── index.html   # Page structure and keys (each key declares its action and keyboard shortcut)
 ├── style.css    # Dark theme, layout, responsive rules
 ├── main.js      # Calculation engine, state, history, rendering and events
