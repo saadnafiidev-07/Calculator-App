@@ -1,0 +1,370 @@
+/* =========================================================
+   CALCULATOR — style.css
+   Contents:
+   1. Variables (colors, radii, shadows)
+   2. Base
+   3. Calculator card & toolbar
+   4. Display
+   5. Keys
+   6. Grids (memory, scientific, main)
+   7. History panel
+   8. Responsive & accessibility
+   ========================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap');
+
+/* ---------- 1. VARIABLES ---------- */
+:root {
+    /* Background & surfaces */
+    --bg:             #0c0f14;
+    --bg-glow:        #17203a;
+    --surface:        #131821;
+    --surface-inset:  #0e1218;
+    --line:           #252d3b;
+
+    /* Text */
+    --text:           #eef1f6;
+    --text-dim:       #8792a6;
+
+    /* Keys: digits (slate gray) */
+    --num-bg:         #1f2733;
+    --num-bg-hover:   #29334a;
+    --num-text:       #e8ecf3;
+
+    /* Keys: scientific functions (sea green) */
+    --fn-bg:          #15262b;
+    --fn-bg-hover:    #1c333a;
+    --fn-text:        #72d9c7;
+
+    /* Keys: operators (indigo) */
+    --op-bg:          #232a4d;
+    --op-bg-hover:    #2d3664;
+    --op-text:        #b0b9ff;
+
+    /* Keys: AC / DEL (soft pink) */
+    --clear-bg:       #34202a;
+    --clear-bg-hover: #442b37;
+    --clear-text:     #ff93a6;
+
+    /* Equals key (amber) */
+    --eq-bg:          #f2a93b;
+    --eq-bg-hover:    #ffbc57;
+    --eq-text:        #1b1305;
+
+    --error:          #ff93a6;
+    --focus:          #b0b9ff;
+
+    /* Shape */
+    --radius-card:    26px;
+    --radius-key:     14px;
+    --shadow-card:    0 24px 60px rgba(0, 0, 0, 0.55);
+
+    --font: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+/* ---------- 2. BASE ---------- */
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    font-family: var(--font);
+    color: var(--text);
+    background:
+        radial-gradient(circle at 20% 10%, var(--bg-glow), transparent 55%),
+        var(--bg);
+}
+
+button {
+    font-family: inherit;
+    border: none;
+    cursor: pointer;
+}
+
+/* ---------- 3. CARD & TOOLBAR ---------- */
+.calculator {
+    position: relative;               /* required for the history panel */
+    width: 100%;
+    max-width: 400px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+}
+
+.toolbar {
+    display: flex;
+    gap: 8px;
+}
+
+.chip {
+    padding: 6px 12px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text-dim);
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    transition: color 0.15s, background 0.15s, border-color 0.15s;
+}
+
+.chip:hover {
+    color: var(--text);
+    background: var(--surface-inset);
+}
+
+.chip[aria-pressed="true"] {
+    color: var(--fn-text);
+    border-color: var(--fn-text);
+}
+
+.chip--end {
+    margin-left: auto;                /* pushes "History" to the right */
+}
+
+/* ---------- 4. DISPLAY ---------- */
+.display {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    min-height: 118px;
+    padding: 14px 18px;
+    background: var(--surface-inset);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    text-align: right;
+}
+
+.display__memory {
+    position: absolute;
+    top: 10px;
+    left: 14px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--fn-text);
+}
+
+.display__memory[hidden] {
+    display: none;
+}
+
+.display__expression {
+    min-height: 1.4em;
+    overflow-x: auto;
+    white-space: nowrap;
+    font-size: 1rem;
+    color: var(--text-dim);
+    scrollbar-width: none;            /* scrollbar hidden */
+}
+
+.display__expression::-webkit-scrollbar {
+    display: none;
+}
+
+.display__result {
+    display: block;
+    overflow: hidden;
+    white-space: nowrap;
+    font-size: 2.6rem;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Result font size by length (set by main.js) */
+.display__result[data-size="sm"] { font-size: 1.9rem; }
+.display__result[data-size="xs"] { font-size: 1.4rem; }
+
+.display__result.is-error {
+    font-size: 1.2rem;
+    font-weight: 500;
+    color: var(--error);
+}
+
+/* ---------- 5. KEYS ---------- */
+.key {
+    min-height: 54px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: var(--radius-key);
+    transition: background 0.15s, transform 0.08s;
+}
+
+.key:active,
+.key.is-pressed {
+    transform: scale(0.95);
+}
+
+.key--num   { color: var(--num-text);   background: var(--num-bg); }
+.key--num:hover   { background: var(--num-bg-hover); }
+
+.key--fn    { color: var(--fn-text);    background: var(--fn-bg);  }
+.key--fn:hover    { background: var(--fn-bg-hover); }
+
+.key--op    { color: var(--op-text);    background: var(--op-bg);  font-size: 1.25rem; }
+.key--op:hover    { background: var(--op-bg-hover); }
+
+.key--clear { color: var(--clear-text); background: var(--clear-bg); }
+.key--clear:hover { background: var(--clear-bg-hover); }
+
+.key--equal { color: var(--eq-text);    background: var(--eq-bg); font-size: 1.35rem; }
+.key--equal:hover { background: var(--eq-bg-hover); }
+
+/* Memory keys: subtle */
+.key--memory {
+    min-height: 32px;
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    background: transparent;
+}
+
+.key--memory:hover {
+    color: var(--text);
+    background: var(--surface-inset);
+}
+
+/* Scientific keys: slightly smaller */
+.sci-pad .key {
+    min-height: 44px;
+    font-size: 0.95rem;
+}
+
+.key sup {
+    font-size: 0.65em;
+}
+
+/* ---------- 6. GRIDS ---------- */
+.memory-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+}
+
+.sci-pad {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+}
+
+.sci-pad[hidden] {
+    display: none;
+}
+
+.main-pad {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+/* ---------- 7. HISTORY ---------- */
+.history {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 16px;
+    background: var(--surface);
+    border-radius: var(--radius-card);
+}
+
+.history[hidden] {
+    display: none;
+}
+
+.history__header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.history__title {
+    margin-right: auto;
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.history__list {
+    flex: 1;
+    overflow-y: auto;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.history__item {
+    width: 100%;
+    padding: 10px 14px;
+    text-align: right;
+    color: var(--text);
+    background: var(--surface-inset);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    transition: border-color 0.15s;
+}
+
+.history__item:hover {
+    border-color: var(--op-text);
+}
+
+.history__expr {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+    font-size: 0.85rem;
+    color: var(--text-dim);
+}
+
+.history__value {
+    display: block;
+    font-size: 1.25rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.history__empty {
+    margin: auto;
+    max-width: 24ch;
+    text-align: center;
+    color: var(--text-dim);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+/* ---------- 8. RESPONSIVE & ACCESSIBILITY ---------- */
+:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+}
+
+/* Short screens: compact the keys */
+@media (max-height: 760px) {
+    .key           { min-height: 46px; }
+    .sci-pad .key  { min-height: 38px; }
+    .display       { min-height: 96px; }
+    .display__result { font-size: 2.2rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+    }
+}

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ===== CALCULATOR ===== -->
+    <main class="calculator" aria-label="Calculator">
+
+        <!-- Toolbar: angle unit, scientific mode, history -->
+        <header class="toolbar">
+            <button class="chip" id="angle-toggle" type="button">DEG</button>
+            <button class="chip" id="sci-toggle" type="button" aria-pressed="true" aria-controls="sci-pad">Scientific</button>
+            <button class="chip chip--end" id="history-toggle" type="button" aria-expanded="false" aria-controls="history-panel">History</button>
+        </header>
+
+        <!-- Display: expression (small) + result (large) -->
+        <section class="display" aria-label="Display">
+            <span class="display__memory" id="memory-badge" title="Memory in use" hidden>M</span>
+            <div class="display__expression" id="expression"></div>
+            <output class="display__result" id="result" aria-live="polite">0</output>
+        </section>
+
+        <!-- Memory -->
+        <div class="memory-row" role="group" aria-label="Memory">
+            <button class="key key--memory" type="button" data-action="memory-clear" aria-label="Memory clear">MC</button>
+            <button class="key key--memory" type="button" data-action="memory-recall" aria-label="Memory recall">MR</button>
+            <button class="key key--memory" type="button" data-action="memory-add" aria-label="Add to memory">M+</button>
+            <button class="key key--memory" type="button" data-action="memory-subtract" aria-label="Subtract from memory">M−</button>
+        </div>
+
+        <!-- Scientific pad (5 columns) -->
+        <div class="sci-pad" id="sci-pad">
+            <button class="key key--fn" type="button" data-insert="sin(" data-kind="func">sin</button>
+            <button class="key key--fn" type="button" data-insert="cos(" data-kind="func">cos</button>
+            <button class="key key--fn" type="button" data-insert="tan(" data-kind="func">tan</button>
+            <button class="key key--fn" type="button" data-insert="(" data-kind="lparen" data-keys="(">(</button>
+            <button class="key key--fn" type="button" data-insert=")" data-kind="rparen" data-keys=")">)</button>
+
+            <button class="key key--fn" type="button" data-insert="log(" data-kind="func">log</button>
+            <button class="key key--fn" type="button" data-insert="ln(" data-kind="func">ln</button>
+            <button class="key key--fn" type="button" data-insert="√(" data-kind="func" aria-label="Square root">√</button>
+            <button class="key key--fn" type="button" data-insert="^2" data-kind="postfix" aria-label="Square">x<sup>2</sup></button>
+            <button class="key key--fn" type="button" data-insert="^" data-kind="op" data-keys="^" aria-label="Power">x<sup>y</sup></button>
+
+            <button class="key key--fn" type="button" data-insert="π" data-kind="const" data-keys="p" aria-label="Pi">π</button>
+            <button class="key key--fn" type="button" data-insert="e" data-kind="const" data-keys="e" aria-label="Euler's number">e</button>
+            <button class="key key--fn" type="button" data-insert="^(−1)" data-kind="postfix" aria-label="Inverse">1/x</button>
+            <button class="key key--fn" type="button" data-insert="!" data-kind="postfix" data-keys="!" aria-label="Factorial">n!</button>
+            <button class="key key--fn" type="button" data-action="sign" aria-label="Change sign">±</button>
+        </div>
+
+        <!-- Main pad (4 columns) -->
+        <div class="main-pad">
+            <button class="key key--clear" type="button" data-action="clear" data-keys="Escape Delete">AC</button>
+            <button class="key key--clear" type="button" data-action="delete" data-keys="Backspace" aria-label="Delete last character">DEL</button>
+            <button class="key key--op" type="button" data-insert="%" data-kind="postfix" data-keys="%" aria-label="Percent">%</button>
+            <button class="key key--op" type="button" data-insert="÷" data-kind="op" data-keys="/" aria-label="Divide">÷</button>
+
+            <button class="key key--num" type="button" data-insert="7" data-kind="digit" data-keys="7">7</button>
+            <button class="key key--num" type="button" data-insert="8" data-kind="digit" data-keys="8">8</button>
+            <button class="key key--num" type="button" data-insert="9" data-kind="digit" data-keys="9">9</button>
+            <button class="key key--op" type="button" data-insert="×" data-kind="op" data-keys="*" aria-label="Multiply">×</button>
+
+            <button class="key key--num" type="button" data-insert="4" data-kind="digit" data-keys="4">4</button>
+            <button class="key key--num" type="button" data-insert="5" data-kind="digit" data-keys="5">5</button>
+            <button class="key key--num" type="button" data-insert="6" data-kind="digit" data-keys="6">6</button>
+            <button class="key key--op" type="button" data-insert="−" data-kind="op" data-keys="-" aria-label="Subtract">−</button>
+
+            <button class="key key--num" type="button" data-insert="1" data-kind="digit" data-keys="1">1</button>
+            <button class="key key--num" type="button" data-insert="2" data-kind="digit" data-keys="2">2</button>
+            <button class="key key--num" type="button" data-insert="3" data-kind="digit" data-keys="3">3</button>
+            <button class="key key--op" type="button" data-insert="+" data-kind="op" data-keys="+" aria-label="Add">+</button>
+
+            <button class="key key--num" type="button" data-insert="0" data-kind="digit" data-keys="0">0</button>
+            <button class="key key--num" type="button" data-insert="00" data-kind="digit">00</button>
+            <button class="key key--num" type="button" data-insert="." data-kind="dot" data-keys=". ," aria-label="Decimal point">.</button>
+            <button class="key key--equal" type="button" data-action="equals" data-keys="Enter =" aria-label="Equals">=</button>
+        </div>
+
+        <!-- History panel (overlays the calculator) -->
+        <section class="history" id="history-panel" aria-label="History" hidden>
+            <header class="history__header">
+                <h2 class="history__title">History</h2>
+                <button class="chip" id="history-clear" type="button">Clear</button>
+                <button class="chip" id="history-close" type="button">Close</button>
+            </header>
+            <ul class="history__list" id="history-list"></ul>
+        </section>
+
+    </main>
+
+    <script src="main.js"></script>
+</body>
+</html>
