@@ -1,6 +1,14 @@
-# Calculator V2
+# Calculator
 
 A clean, dark-themed scientific calculator built with plain **HTML, CSS and JavaScript**. No frameworks, no build step, no dependencies, and no `eval()`.
+
+## Preview
+
+<p align="center">
+  <img src="preview.png" alt="Calculator V2 preview: scientific mode (left) and basic mode (right)" width="720">
+</p>
+
+<p align="center"><em>Scientific mode (left) and basic mode (right)</em></p>
 
 ## Features
 
@@ -69,6 +77,7 @@ Calculator/
 ├── index.html   # Page structure and keys (each key declares its action and keyboard shortcut)
 ├── style.css    # Dark theme, layout, responsive rules
 ├── main.js      # Calculation engine, state, history, rendering and events
+├── preview.png  # Screenshot used in this README
 └── README.md
 ```
 
